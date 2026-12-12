@@ -12,7 +12,11 @@ public class ItemFinalScript2 : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        LevelProgression.RegisterBossItem(BossLevel);
+        // Avisa al controlador global para desbloquear el siguiente nivel.
+        if (FullGameController.Instance != null)
+            FullGameController.Instance.OnBossItemCollected(BossLevel);
+        else
+            LevelProgression.RegisterBossItem(BossLevel); // p. ej. al probar la escena del jefe suelta
 
         Destroy(gameObject);
         SceneManager.LoadScene(sceneToLoad);

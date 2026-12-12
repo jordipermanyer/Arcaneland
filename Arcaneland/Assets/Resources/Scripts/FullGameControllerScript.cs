@@ -116,6 +116,17 @@ public class FullGameController : MonoBehaviour
 
     public bool CanEnterLevel(int level) => LevelProgression.CanEnter(level);
 
+    /// <summary>
+    /// Lo llaman los objetos "Final", "Final 2" y "Final 3" que sueltan los jefes:
+    /// registra el objeto, desbloquea el nivel siguiente y lo deja guardado en PlayerPrefs.
+    /// </summary>
+    public void OnBossItemCollected(int bossLevel)
+    {
+        LevelProgression.RegisterBossItem(bossLevel);
+        Debug.Log($"FullGameController: jefe {bossLevel} derrotado. " +
+                  $"Nivel {bossLevel + 1} desbloqueado = {LevelProgression.IsLevelUnlocked(bossLevel + 1)}");
+    }
+
     public int GetCoins()
     {
         return PlayerPrefs.GetInt("Coins", 0);
