@@ -198,6 +198,11 @@ public class BedSaveSystem : MonoBehaviour
             nameInputPanel.SetActive(false);
             overwritePanel.SetActive(false);
 
+            // Al alejarse se cierra todo el menú de guardado: sin esto la tecla E quedaba
+            // bloqueada (isInSaveMenu seguía en true) hasta cambiar de escena.
+            isInSaveMenu = false;
+            selectedSlotIndex = -1;
+
             if (isDialogueRunning)
             {
                 EndDialogue();
