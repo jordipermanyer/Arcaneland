@@ -3,16 +3,47 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Map
+  - Enemy
+  - NPC
+  - Store
+  - Boss
+  - Spawnpoint
+  - StoreDoor
+  - HealthPotion
+  - Sword
+  - Bow
+  - Object
+  - CoinSpawner
+  - Spell
+  - FullGameController
+  - XMapFinalBoss
+  - Wall
+  - Coin
+  - ReturnLobby
+  - RoomBounds
+  - Final
+  - Final2
+  - Final3
+  - Room
+  - Punto
+  - PlayerCamara
+  - CamaraRotacion
+  - barraVidaJefe
+  - vidaJefe
+  - Pared
+  - SpellS
+  - Final4
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - RoomBounds
   - Water
   - UI
-  - 
-  - 
+  - Minimap
+  - Pared
   - 
   - 
   - 
