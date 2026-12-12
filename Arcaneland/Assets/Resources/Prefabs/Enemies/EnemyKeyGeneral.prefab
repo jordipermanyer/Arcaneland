@@ -107,7 +107,7 @@ MonoBehaviour:
   roomBoundsLayer:
     serializedVersion: 2
     m_Bits: 8
-  teleportItemPrefab: {fileID: 990869401202845207, guid: 2ffc5850ed0d5e143ace6698eeae1b39, type: 3}
+  teleportItemPrefab: {fileID: 990869401202845207, guid: e02513adce7346d9b3d62a00f3049f00, type: 3}
   idleSound: {fileID: 8300000, guid: d665dc1daf5f7534e9a25502a3c00f21, type: 3}
   walkSound: {fileID: 8300000, guid: 213e5913434dcbf4d83269460ff9b878, type: 3}
   isReturningToOrigin: 0
