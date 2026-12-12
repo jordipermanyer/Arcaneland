@@ -170,11 +170,12 @@ public class BedSaveSystem : MonoBehaviour
 
     private void EndDialogue()
     {
-        dialoguePanel.SetActive(false);
-        buttonsPanel.SetActive(true);
         isDialogueRunning = false;
         isInteracting = false;  // Reseteamos la interacción
-        playerController.enabled = true;
+
+        HideIfAlive(dialoguePanel);
+        if (buttonsPanel != null && isPlayerInRange) buttonsPanel.SetActive(true);
+        if (playerController != null) playerController.enabled = true;
     }
 
     private void OnTriggerEnter2D(Collider2D collider)
@@ -191,18 +192,32 @@ public class BedSaveSystem : MonoBehaviour
         if (collider.CompareTag("Player"))
         {
             isPlayerInRange = false;
-            dialogueMark.SetActive(false);
-            dialoguePanel.SetActive(false);
-            buttonsPanel.SetActive(false);
-            slotSelectionPanel.SetActive(false);
-            nameInputPanel.SetActive(false);
-            overwritePanel.SetActive(false);
+
+            // OnTriggerExit2D también se dispara al descargar la escena (cambio de escena o
+            // salir del Play): entonces la UI puede estar ya destruida. HideIfAlive lo tolera.
+            HideIfAlive(dialogueMark);
+            HideIfAlive(dialoguePanel);
+            HideIfAlive(buttonsPanel);
+            HideIfAlive(slotSelectionPanel);
+            HideIfAlive(nameInputPanel);
+            HideIfAlive(overwritePanel);
+
+            // Al alejarse se cierra todo el menú de guardado: sin esto la tecla E quedaba
+            // bloqueada (isInSaveMenu seguía en true) hasta cambiar de escena.
+            isInSaveMenu = false;
+            selectedSlotIndex = -1;
 
             if (isDialogueRunning)
             {
                 EndDialogue();
             }
         }
+    }
+
+    // El operador == de Unity devuelve true para objetos destruidos, así que cubre ambos casos.
+    private static void HideIfAlive(GameObject panel)
+    {
+        if (panel != null) panel.SetActive(false);
     }
 
     private void OpenSlotPanel()
@@ -369,5 +384,8 @@ public class BedSaveSystem : MonoBehaviour
 
         public int npc;
         public float gameVolume;
+
+        public float shootCooldown;     // 0 = sin mejora de arco
+        public float damageMultiplier;  // 0 = sin mejora de espada
     }
 }

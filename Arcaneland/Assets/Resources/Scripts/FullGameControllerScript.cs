@@ -74,6 +74,8 @@ public class FullGameController : MonoBehaviour
         PlayerPrefs.SetInt("Final3", 0);
         PlayerPrefs.SetInt("NPC", 0);
         PlayerPrefs.SetFloat("GameVolume", 1f);
+        PlayerPrefs.DeleteKey(PlayerShooting.ShootCooldownKey);
+        PlayerPrefs.DeleteKey(PlayerShooting.DamageMultiplierKey);
         PlayerPrefs.Save();
     }
 
@@ -175,7 +177,9 @@ public class FullGameController : MonoBehaviour
             final2 = PlayerPrefs.GetInt("Final2", 0),
             final3 = PlayerPrefs.GetInt("Final3", 0),
             npc = PlayerPrefs.GetInt("NPC", 0),
-            gameVolume = PlayerPrefs.GetFloat("GameVolume", 1f)
+            gameVolume = PlayerPrefs.GetFloat("GameVolume", 1f),
+            shootCooldown = PlayerPrefs.GetFloat(PlayerShooting.ShootCooldownKey, 0f),
+            damageMultiplier = PlayerPrefs.GetFloat(PlayerShooting.DamageMultiplierKey, 0f)
         };
 
         try
@@ -212,6 +216,7 @@ public class FullGameController : MonoBehaviour
                 PlayerPrefs.SetInt("Final3", data.final3);
                 PlayerPrefs.SetInt("NPC", data.npc);
                 PlayerPrefs.SetFloat("GameVolume", data.gameVolume);
+                RestoreUpgrades(data.shootCooldown, data.damageMultiplier);
                 PlayerPrefs.Save();
 
                 Debug.Log("Game loaded successfully.");
@@ -245,7 +250,9 @@ public class FullGameController : MonoBehaviour
             final2 = PlayerPrefs.GetInt("Final2", 0),
             final3 = PlayerPrefs.GetInt("Final3", 0),
             npc = PlayerPrefs.GetInt("NPC", 0),
-            gameVolume = PlayerPrefs.GetFloat("GameVolume", 1f)
+            gameVolume = PlayerPrefs.GetFloat("GameVolume", 1f),
+            shootCooldown = PlayerPrefs.GetFloat(PlayerShooting.ShootCooldownKey, 0f),
+            damageMultiplier = PlayerPrefs.GetFloat(PlayerShooting.DamageMultiplierKey, 0f)
         };
 
         try
@@ -285,6 +292,7 @@ public class FullGameController : MonoBehaviour
                 PlayerPrefs.SetInt("Final3", data.final3);
                 PlayerPrefs.SetInt("NPC", data.npc);
                 PlayerPrefs.SetFloat("GameVolume", data.gameVolume);
+                RestoreUpgrades(data.shootCooldown, data.damageMultiplier);
                 PlayerPrefs.Save();
 
                 Debug.Log($"Partida cargada desde {fileName}");
@@ -298,6 +306,17 @@ public class FullGameController : MonoBehaviour
         {
             Debug.LogWarning($"El archivo de guardado {fileName} no existe.");
         }
+    }
+
+    // Las partidas guardadas antes de este cambio no tienen estos campos: JsonUtility los deja
+    // a 0, y 0 significa "sin mejoras" (se usan los valores por defecto del PlayerMAGO).
+    private static void RestoreUpgrades(float shootCooldown, float damageMultiplier)
+    {
+        if (shootCooldown > 0f) PlayerPrefs.SetFloat(PlayerShooting.ShootCooldownKey, shootCooldown);
+        else PlayerPrefs.DeleteKey(PlayerShooting.ShootCooldownKey);
+
+        if (damageMultiplier > 0f) PlayerPrefs.SetFloat(PlayerShooting.DamageMultiplierKey, damageMultiplier);
+        else PlayerPrefs.DeleteKey(PlayerShooting.DamageMultiplierKey);
     }
 
     // ------------------------- CLASE INTERNA DE GUARDADO -------------------------
@@ -317,5 +336,7 @@ public class FullGameController : MonoBehaviour
         public int final3;
         public int npc;
         public float gameVolume;
+        public float shootCooldown;     // 0 = sin mejora de arco
+        public float damageMultiplier;  // 0 = sin mejora de espada
     }
 }

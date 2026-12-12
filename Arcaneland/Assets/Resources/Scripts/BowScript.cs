@@ -42,7 +42,7 @@ public class BowScript : MonoBehaviour
         }
 
         // Apply attack speed bonus (reduce cooldown)
-        shooting.shootCooldown *= cooldownMultiplier;
+        shooting.ApplyCooldownMultiplier(cooldownMultiplier);
 
         Debug.Log("Bow applied. New shoot cooldown: " + shooting.shootCooldown);
 

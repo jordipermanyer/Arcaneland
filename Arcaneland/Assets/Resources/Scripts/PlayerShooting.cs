@@ -4,6 +4,12 @@ using System.Collections;
 
 public class PlayerShooting : MonoBehaviour
 {
+    // Mejoras de la partida actual (arco y espada). Se guardan en PlayerPrefs para que
+    // sobrevivan al cambio de escena (cada escena tiene su propio PlayerMAGO) y viajen
+    // con las partidas guardadas. La muerte (permadeath) las borra junto con el resto.
+    public const string ShootCooldownKey = "PlayerShootCooldown";
+    public const string DamageMultiplierKey = "PlayerDamageMultiplier";
+
     [Header("Shooting Settings")]
     public GameObject primarySpellPrefab;
     public GameObject secondarySpellPrefab;
@@ -55,6 +61,8 @@ public class PlayerShooting : MonoBehaviour
         }
 
         currentEnergy = PlayerPrefs.GetInt("PlayerEnergy", 100);
+
+        LoadUpgrades();
 
         UpdateModeUI();
         UpdateUI();
@@ -162,6 +170,38 @@ public class PlayerShooting : MonoBehaviour
         {
             yield return null;
         }
+    }
+
+    // ------------------------- MEJORAS (ARCO / ESPADA) -------------------------
+    /// <summary>Multiplica la cadencia (0.5 = la mitad de espera entre disparos) y la guarda.</summary>
+    public void ApplyCooldownMultiplier(float multiplier)
+    {
+        shootCooldown *= multiplier;
+        SaveUpgrades();
+    }
+
+    /// <summary>Multiplica el daño (1.5 = +50 %) y lo guarda.</summary>
+    public void ApplyDamageMultiplier(float multiplier)
+    {
+        damageMultiplier *= multiplier;
+        SaveUpgrades();
+    }
+
+    private void LoadUpgrades()
+    {
+        // Solo se sobrescriben los valores del Inspector si ya hay mejoras compradas en esta partida.
+        if (PlayerPrefs.HasKey(ShootCooldownKey))
+            shootCooldown = PlayerPrefs.GetFloat(ShootCooldownKey, shootCooldown);
+
+        if (PlayerPrefs.HasKey(DamageMultiplierKey))
+            damageMultiplier = PlayerPrefs.GetFloat(DamageMultiplierKey, damageMultiplier);
+    }
+
+    private void SaveUpgrades()
+    {
+        PlayerPrefs.SetFloat(ShootCooldownKey, shootCooldown);
+        PlayerPrefs.SetFloat(DamageMultiplierKey, damageMultiplier);
+        PlayerPrefs.Save();
     }
 
     public void AddEnergy(int amount)
