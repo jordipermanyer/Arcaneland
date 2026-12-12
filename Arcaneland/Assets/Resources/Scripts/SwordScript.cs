@@ -42,7 +42,7 @@ public class SwordScript : MonoBehaviour
         }
 
         // Apply damage bonus
-        shooting.damageMultiplier *= (1f + damageMultiplierBonus);
+        shooting.ApplyDamageMultiplier(1f + damageMultiplierBonus);
 
         Debug.Log("Sword applied. New damage multiplier: " + shooting.damageMultiplier);
 

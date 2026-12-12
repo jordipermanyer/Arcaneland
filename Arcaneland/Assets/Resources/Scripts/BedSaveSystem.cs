@@ -369,5 +369,8 @@ public class BedSaveSystem : MonoBehaviour
 
         public int npc;
         public float gameVolume;
+
+        public float shootCooldown;     // 0 = sin mejora de arco
+        public float damageMultiplier;  // 0 = sin mejora de espada
     }
 }
