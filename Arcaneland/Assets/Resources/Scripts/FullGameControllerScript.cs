@@ -110,6 +110,12 @@ public class FullGameController : MonoBehaviour
         Debug.Log($"Level {levelIndex + 1} marked as completed.");
     }
 
+    // ------------------------- PROGRESIÓN DE NIVELES -------------------------
+    // Punto de acceso desde el controlador global; la regla vive en LevelProgression.
+    public bool IsLevelUnlocked(int level) => LevelProgression.IsLevelUnlocked(level);
+
+    public bool CanEnterLevel(int level) => LevelProgression.CanEnter(level);
+
     public int GetCoins()
     {
         return PlayerPrefs.GetInt("Coins", 0);
@@ -134,7 +140,7 @@ public class FullGameController : MonoBehaviour
         AudioListener.volume = PlayerPrefs.GetFloat("GameVolume", 1f);
     }
 
-    // ------------------------- TRANSICI�N DE ESCENAS -------------------------
+    // ------------------------- TRANSICIÓN DE ESCENAS -------------------------
     public void LoadScene(string sceneName)
     {
         Debug.Log($"Loading scene: {sceneName}");

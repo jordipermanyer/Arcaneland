@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ActivateObjectOnLoad : MonoBehaviour
 {
-    [Header("Estado de Recolección de Ítems")]
+    [Header("Estado de RecolecciÃ³n de Ãtems")]
     public bool hasFinal = false;
     public bool hasFinal2 = false;
     public bool hasFinal3 = false;
@@ -22,13 +22,13 @@ public class ActivateObjectOnLoad : MonoBehaviour
         int final2Count = PlayerPrefs.GetInt("Final2", 0);
         int final3Count = PlayerPrefs.GetInt("Final3", 0);
 
-        // Se marcan true solo si el jugador ha recogido al menos un ítem de cada tipo
+        // Se marcan true solo si el jugador ha recogido al menos un Ã­tem de cada tipo
         hasFinal = finalCount > 0;
         hasFinal2 = final2Count > 0;
         hasFinal3 = final3Count > 0;
 
         // Activar el objeto si las tres condiciones se cumplen
-        if (hasFinal && hasFinal2 && hasFinal3)
+        if (LevelProgression.IsFinalBossUnlocked)
         {
             if (objectToActivate != null)
             {

@@ -8,20 +8,18 @@ public class GameMapSceneControllerScript : MonoBehaviour
 
     private void Start()
     {
-        CheckLevelCompletion(); // Comprueba si los niveles est·n completados
+        CheckLevelCompletion(); // Comprueba si los niveles est√°n completados
     }
 
     private void CheckLevelCompletion()
     {
-        // ObtÈn los datos de niveles completados desde PlayerPrefs (0 = no completado, 1 = completado)
-        int level1Completed = PlayerPrefs.GetInt("Level1Completed", 0);
-        int level2Completed = PlayerPrefs.GetInt("Level2Completed", 0);
-        int level3Completed = PlayerPrefs.GetInt("Level3Completed", 0);
+        // Misma regla que ActivateObjectOnLoad y la puerta del jefe final (LevelProgression),
+        // as√≠ ambos scripts ya no compiten activando/desactivando el mismo objeto.
+        bool finalBossUnlocked = LevelProgression.IsFinalBossUnlocked;
 
-        Debug.Log($"Levels Completed: Level1: {level1Completed}, Level2: {level2Completed}, Level3: {level3Completed}");
+        Debug.Log($"Final boss unlocked: {finalBossUnlocked}");
 
-        // Comprueba si los niveles 1, 2 y 3 est·n completados
-        if (level1Completed == 1 && level2Completed == 1 && level3Completed == 1)
+        if (finalBossUnlocked)
         {
             Debug.Log("All required levels completed. Activating Final Boss.");
 
