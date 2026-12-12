@@ -6706,10 +6706,10 @@ MonoBehaviour:
     lockedOverlay: {fileID: 974208074}
   - level: 2
     door: {fileID: 0}
-    lockedOverlay: {fileID: 47485410}
+    lockedOverlay: {fileID: 1600773311}
   - level: 3
     door: {fileID: 0}
-    lockedOverlay: {fileID: 1600773311}
+    lockedOverlay: {fileID: 47485410}
   - level: 4
     door: {fileID: 0}
     lockedOverlay: {fileID: 543418286}

@@ -61,6 +61,8 @@ public class MerchantDoorAnnouncer : MonoBehaviour
 
     private void Start()
     {
+        ValidateOverlayPositions();
+
         foreach (LevelDoor entry in doors)
         {
             if (entry.door == null)
@@ -206,6 +208,23 @@ public class MerchantDoorAnnouncer : MonoBehaviour
         {
             if (entry.door == null)
                 entry.door = FindDoorTransform(entry.level);
+        }
+    }
+
+    // Los nombres de los paneles grises no coinciden con su puerta (BloquearNivel2 tapa la
+    // puerta del nivel 3 y viceversa). Se avisa si un panel no está encima de su puerta.
+    private void ValidateOverlayPositions()
+    {
+        foreach (LevelDoor entry in doors)
+        {
+            if (entry.door == null || entry.lockedOverlay == null) continue;
+
+            float distance = Vector2.Distance(entry.door.position, entry.lockedOverlay.transform.position);
+            if (distance > 1f)
+            {
+                Debug.LogWarning($"MerchantDoorAnnouncer: el panel '{entry.lockedOverlay.name}' está a {distance:F1} " +
+                                 $"unidades de la puerta del nivel {entry.level}. Revisa la asignación.", this);
+            }
         }
     }
 
