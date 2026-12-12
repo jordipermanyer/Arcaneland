@@ -36,6 +36,9 @@ public class DungeonGenerator : MonoBehaviour
     // Direcciones cardinales en unidades de celda (coinciden con los valores de Room.doors).
     private static readonly Vector2[] CardinalDirections = { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
 
+    // Intentos máximos de generación antes de rendirse (ver GenerateDungeon).
+    private const int MaxGenerationAttempts = 20;
+
     /// <summary>Se lanza cuando la mazmorra está generada y sus límites (Bounds) son válidos.</summary>
     public event Action<Bounds> DungeonGenerated;
 
@@ -60,6 +63,36 @@ public class DungeonGenerator : MonoBehaviour
 
     void GenerateDungeon()
     {
+        // La sala del miniboss (la que guarda la llave del jefe) necesita un extremo del grafo
+        // con una sola conexión. En una fracción muy pequeña de semillas no existe ninguno
+        // (auditoría: 12 de 3.000), así que se valida el resultado y se regenera con la
+        // siguiente secuencia del mismo rng. Fallar MaxGenerationAttempts veces seguidas es
+        // prácticamente imposible (~0,8 % ^ 20), pero el bucle queda acotado igualmente.
+        for (int attempt = 1; attempt <= MaxGenerationAttempts; attempt++)
+        {
+            ClearDungeon();
+
+            GenerateBaseLayout();
+            OptimizeRooms();
+
+            if (PlaceEnemyRoom())
+            {
+                if (attempt > 1)
+                    Debug.Log($"DungeonGenerator: mazmorra válida en el intento {attempt}.");
+
+                TeleportPlayerToStartingRoom();
+                return;
+            }
+
+            Debug.LogWarning($"DungeonGenerator: intento {attempt} sin sala del miniboss; se regenera.");
+        }
+
+        Debug.LogError($"DungeonGenerator: no se ha podido colocar la sala del miniboss tras {MaxGenerationAttempts} intentos.");
+        TeleportPlayerToStartingRoom();
+    }
+
+    void ClearDungeon()
+    {
         foreach (var obj in placedObjects.Values)
         {
             if (obj != null) Destroy(obj);
@@ -68,11 +101,6 @@ public class DungeonGenerator : MonoBehaviour
         placedRooms.Clear();
         placedObjects.Clear();
         openPositions.Clear();
-
-        GenerateBaseLayout();
-        OptimizeRooms();
-        PlaceEnemyRoom();
-        TeleportPlayerToStartingRoom();
     }
 
     void GenerateBaseLayout()
@@ -280,7 +308,8 @@ public class DungeonGenerator : MonoBehaviour
         }
     }
 
-    void PlaceEnemyRoom()
+    // Devuelve true si se ha colocado la sala del miniboss.
+    bool PlaceEnemyRoom()
     {
         Vector2 farthestRoomPos = Vector2.zero;
         float maxDistance = -1;
@@ -312,11 +341,13 @@ public class DungeonGenerator : MonoBehaviour
                     if (enemyRoom.doors.Count == 1 && enemyRoom.doors[0] == dir)
                     {
                         ReplaceRoom(farthestRoomPos, enemyRoom);
-                        return;
+                        return true;
                     }
                 }
             }
         }
+
+        return false;
     }
 
     // Une los Renderers de todas las salas colocadas (tilemaps, decorado...). Si una sala no
