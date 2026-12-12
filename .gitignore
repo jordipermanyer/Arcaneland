@@ -72,3 +72,10 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# El projecte Unity és a la subcarpeta Arcaneland/
+/Arcaneland/[Oo]bj/
+/Arcaneland/[Bb]uild/
+/Arcaneland/[Bb]uilds/
+/Arcaneland/[Ll]ogs/
+/Arcaneland/[Uu]ser[Ss]ettings/

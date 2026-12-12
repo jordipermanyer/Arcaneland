@@ -1,22 +1,24 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Objeto que suelta el jefe del nivel 1. Al recogerlo desbloquea el siguiente nivel.
 public class ItemFinalScript : MonoBehaviour
 {
     public string sceneToLoad;
 
+    private const int BossLevel = 1;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-        {
-            // Aumentar el contador del ítem
-            int currentCount = PlayerPrefs.GetInt("Final", 0) + 1;
-            PlayerPrefs.SetInt("Final", currentCount);
-            PlayerPrefs.Save(); // Guardar los datos permanentemente
+        if (!other.CompareTag("Player")) return;
 
-            // Destruir el ítem y cargar la nueva escena
-            Destroy(gameObject);
-            SceneManager.LoadScene(sceneToLoad);
-        }
+        // Avisa al controlador global para desbloquear el siguiente nivel.
+        if (FullGameController.Instance != null)
+            FullGameController.Instance.OnBossItemCollected(BossLevel);
+        else
+            LevelProgression.RegisterBossItem(BossLevel); // p. ej. al probar la escena del jefe suelta
+
+        Destroy(gameObject);
+        SceneManager.LoadScene(sceneToLoad);
     }
 }

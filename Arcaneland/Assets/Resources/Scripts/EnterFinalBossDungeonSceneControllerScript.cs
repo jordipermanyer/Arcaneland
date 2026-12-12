@@ -27,6 +27,13 @@ public class EnterFinalBossDungeonSceneControllerScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            // Defensa en profundidad: la puerta ya está inactiva si faltan objetos de jefe.
+            if (!LevelProgression.IsFinalBossUnlocked)
+            {
+                Debug.Log("Final boss is locked: collect the three boss items first.");
+                return;
+            }
+
             Debug.Log("Player entered trigger for Final Boss Scene.");
 
             ActivateFinalBossObject();

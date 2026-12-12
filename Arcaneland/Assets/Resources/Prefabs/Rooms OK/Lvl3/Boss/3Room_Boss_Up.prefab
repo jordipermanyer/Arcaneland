@@ -3596,7 +3596,7 @@ PrefabInstance:
     - target: {fileID: 2458690688009197892, guid: eb14b42bcc5a6c94793d6c417043c5f4, type: 3}
       propertyPath: teleportItemPrefab
       value: 
-      objectReference: {fileID: 990869401202845207, guid: 191c9d222c9d04f42a68406f95aa6282, type: 3}
+      objectReference: {fileID: 990869401202845207, guid: a7de1057f8a04668ac4215911a7d678a, type: 3}
     - target: {fileID: 6016775849113338080, guid: eb14b42bcc5a6c94793d6c417043c5f4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45

@@ -6,6 +6,45 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Resources/Scenes/MainMenuScene.unity
+    guid: f1548c3294c5f1e469fb9c370a142165
+  - enabled: 1
+    path: Assets/Resources/Scenes/GameMapScene.unity
+    guid: 72744faf7bb598146a03dd127f0743ed
+  - enabled: 1
+    path: Assets/Resources/Scenes/StoreScene.unity
+    guid: f74fbe5863c57c041a0a08fbceb28863
+  - enabled: 1
+    path: Assets/Resources/Scenes/Level1DungeonScene.unity
+    guid: eb7c964dce0e16d49be75cc134cbb6c1
+  - enabled: 1
+    path: Assets/Resources/Scenes/FinalBossDungeonScene.unity
+    guid: d663f4b1864485e408647d179f60d511
+  - enabled: 1
+    path: Assets/Resources/Scenes/Level2DungeonScene.unity
+    guid: 721f9181f23511049ba1b9bc1b2a1085
+  - enabled: 1
+    path: Assets/Resources/Scenes/Level3DungeonScene.unity
+    guid: a25ecdcf366595e49b3ee0fd011b466b
+  - enabled: 1
+    path: Assets/Resources/Scenes/BossLvl1Scene.unity
+    guid: 3f130e890e78cf142bbf41b3eabc3c0d
+  - enabled: 1
+    path: Assets/Resources/Scenes/BossLvl2Scene.unity
+    guid: 61120fdde408d3e4ca475ef3d4a92916
+  - enabled: 1
+    path: Assets/Resources/Scenes/BossLvl3Scene.unity
+    guid: 8fe21de7872e1a7438b555bbddae1bc3
+  - enabled: 1
+    path: Assets/Resources/Scenes/GameOverScene.unity
+    guid: cc1676799141d0b49a2b4c2ccb3d6978
+  - enabled: 1
+    path: Assets/Resources/Scenes/PreWinScene.unity
+    guid: a84c9e156a2c6644b96bd2cde05599dd
+  - enabled: 1
+    path: Assets/Resources/Scenes/WinScene.unity
+    guid: 9e009fb952dc1214586ecc99787b5a26
+  - enabled: 0
+    path: Assets/Resources/Scenes/Prueba.unity
+    guid: ffc5960ac651ee8429365846e6fb1056
   m_configObjects: {}

@@ -194,7 +194,12 @@ public class MenuSceneControllerScript : MonoBehaviour
     public void QuitGame()
     {
         Debug.Log("Quitted app");
+#if UNITY_EDITOR
+        // Application.Quit() no hace nada dentro del editor: se detiene el modo Play.
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 
     [System.Serializable]

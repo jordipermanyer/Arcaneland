@@ -15,7 +15,7 @@ Non-commercial / educational project.
 - Exit: Esc
 
 ## Tech
-- Engine: Unity (pon versión exacta, ej: 2022.3.x LTS)
+- Engine: Unity 2022.3.46f1 LTS (Built-in Render Pipeline)
 - Platform: Windows (x64)
 
 ## Credits & Licenses

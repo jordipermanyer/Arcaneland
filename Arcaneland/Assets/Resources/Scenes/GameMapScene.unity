@@ -5035,6 +5035,7 @@ GameObject:
   - component: {fileID: 1437731900}
   - component: {fileID: 1437731903}
   - component: {fileID: 1437731904}
+  - component: {fileID: 1870284229}
   m_Layer: 0
   m_Name: NPC
   m_TagString: NPC
@@ -6687,6 +6688,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1870284229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437731899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96bebc6f0b074987bf59d67fa41f473b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  doors:
+  - level: 1
+    door: {fileID: 0}
+    lockedOverlay: {fileID: 974208074}
+  - level: 2
+    door: {fileID: 0}
+    lockedOverlay: {fileID: 1600773311}
+  - level: 3
+    door: {fileID: 0}
+    lockedOverlay: {fileID: 47485410}
+  - level: 4
+    door: {fileID: 0}
+    lockedOverlay: {fileID: 543418286}
+  zoneRadius: 1.5
+  syncLockedOverlays: 1
+  font: {fileID: 11400000, guid: 5f35ff886c1457c499a898882b964b52, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

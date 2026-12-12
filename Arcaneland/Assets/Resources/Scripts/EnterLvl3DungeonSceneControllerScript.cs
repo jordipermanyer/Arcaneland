@@ -6,9 +6,11 @@ public class EnterLvl3DungeonSceneControllerScript : MonoBehaviour
     [Header("Scene Name")]
     public string lvl3SceneName = "Level3DungeonScene"; // Nombre de la escena del nivel 3
 
+    public const int Level = 3;
+
     private void Start()
     {
-        // Validar que el nombre de la escena esté configurado
+        // Validar que el nombre de la escena estÃ¡ configurado
         if (string.IsNullOrEmpty(lvl3SceneName))
         {
             Debug.LogError("Lvl3SceneName is not set. Ensure it's configured in the Inspector.", gameObject);
@@ -17,11 +19,17 @@ public class EnterLvl3DungeonSceneControllerScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player")) return;
+
+        // Desbloqueo progresivo: el aviso al jugador lo da el mercader (MerchantDoorAnnouncer).
+        if (!LevelProgression.IsLevelUnlocked(Level))
         {
-            Debug.Log("Player entered trigger for Level 3 Dungeon.");
-            LoadLevel3Scene();
+            Debug.Log("Level 3 is locked: defeat the previous boss first.");
+            return;
         }
+
+        Debug.Log("Player entered trigger for Level 3 Dungeon.");
+        LoadLevel3Scene();
     }
 
     private void LoadLevel3Scene()
