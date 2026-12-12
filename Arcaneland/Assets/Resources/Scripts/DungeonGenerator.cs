@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,9 +33,29 @@ public class DungeonGenerator : MonoBehaviour
     private System.Random rng = new System.Random();
     private Vector2 startingRoomPosition = Vector2.zero;
 
-    void Start()
+    // Direcciones cardinales en unidades de celda (coinciden con los valores de Room.doors).
+    private static readonly Vector2[] CardinalDirections = { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
+
+    /// <summary>Se lanza cuando la mazmorra está generada y sus límites (Bounds) son válidos.</summary>
+    public event Action<Bounds> DungeonGenerated;
+
+    /// <summary>true cuando ya se ha generado la mazmorra y DungeonBounds es válido.</summary>
+    public bool IsGenerated { get; private set; }
+
+    /// <summary>Límites en mundo de todas las salas generadas (para el minimapa).</summary>
+    public Bounds DungeonBounds { get; private set; }
+
+    IEnumerator Start()
     {
         GenerateDungeon();
+
+        // Los Destroy() de ReplaceRoom se aplican al final del frame y los Renderers de las
+        // salas nuevas ya tienen sus bounds: esperamos un frame antes de medir.
+        yield return null;
+
+        DungeonBounds = CalculateDungeonBounds();
+        IsGenerated = true;
+        DungeonGenerated?.Invoke(DungeonBounds);
     }
 
     void GenerateDungeon()
@@ -108,7 +130,7 @@ public class DungeonGenerator : MonoBehaviour
         // Excluir la sala inicial
         allPositions.Remove(startingRoomPosition);
 
-        // Detectar la posici�n de la sala del enemigo
+        // Detectar la posición de la sala del enemigo
         Vector2 enemyRoomPos = Vector2.zero;
         float maxDistance = -1f;
 
@@ -148,7 +170,7 @@ public class DungeonGenerator : MonoBehaviour
             if (selectedRoom != null) ReplaceRoom(pos, selectedRoom);
         }
 
-        // Colocar salas de �tems
+        // Colocar salas de ítems
         for (int i = 0; i < itemsToPlace; i++, index++)
         {
             Vector2 pos = allPositions[index];
@@ -157,7 +179,7 @@ public class DungeonGenerator : MonoBehaviour
             if (selectedRoom != null) ReplaceRoom(pos, selectedRoom);
         }
 
-        // Resto de salas ser�n normales
+        // Resto de salas serán normales
         for (; index < allPositions.Count; index++)
         {
             Vector2 pos = allPositions[index];
@@ -176,17 +198,16 @@ public class DungeonGenerator : MonoBehaviour
         }
     }
 
+    // Solo los 4 vecinos cardinales pueden exigir una puerta, así que se consultan
+    // directamente en el diccionario: O(1) por sala en lugar de recorrer todas (O(n)).
     List<Vector2> GetRequiredDoors(Vector2 position)
     {
-        List<Vector2> requiredDoors = new List<Vector2>();
+        List<Vector2> requiredDoors = new List<Vector2>(4);
 
-        foreach (var neighbor in placedRooms)
+        foreach (Vector2 direction in CardinalDirections)
         {
-            Vector2 neighborPos = neighbor.Key;
-            Room neighborRoom = neighbor.Value;
-
-            Vector2 direction = (neighborPos - position) / roomSize;
-            if (neighborRoom.doors.Contains(-direction))
+            Vector2 neighborPos = position + new Vector2(direction.x * roomSize.x, direction.y * roomSize.y);
+            if (placedRooms.TryGetValue(neighborPos, out Room neighborRoom) && neighborRoom.doors.Contains(-direction))
             {
                 requiredDoors.Add(direction);
             }
@@ -295,6 +316,55 @@ public class DungeonGenerator : MonoBehaviour
                     }
                 }
             }
+        }
+    }
+
+    // Une los Renderers de todas las salas colocadas (tilemaps, decorado...). Si una sala no
+    // tiene Renderer se usa su celda teórica (centro en la posición, tamaño roomSize).
+    Bounds CalculateDungeonBounds()
+    {
+        bool hasBounds = false;
+        Bounds bounds = new Bounds();
+
+        foreach (var entry in placedObjects)
+        {
+            GameObject roomObj = entry.Value;
+            if (roomObj == null) continue;
+
+            bool roomHasRenderer = false;
+            foreach (Renderer r in roomObj.GetComponentsInChildren<Renderer>())
+            {
+                if (r.bounds.size == Vector3.zero) continue;
+                Encapsulate(ref bounds, ref hasBounds, r.bounds);
+                roomHasRenderer = true;
+            }
+
+            if (!roomHasRenderer)
+            {
+                Vector3 center = new Vector3(entry.Key.x, entry.Key.y, 0f);
+                Encapsulate(ref bounds, ref hasBounds, new Bounds(center, new Vector3(roomSize.x, roomSize.y, 0f)));
+            }
+        }
+
+        if (!hasBounds)
+        {
+            bounds = new Bounds(new Vector3(startingRoomPosition.x, startingRoomPosition.y, 0f),
+                                new Vector3(roomSize.x, roomSize.y, 0f));
+        }
+
+        return bounds;
+    }
+
+    static void Encapsulate(ref Bounds bounds, ref bool initialised, Bounds other)
+    {
+        if (!initialised)
+        {
+            bounds = other;
+            initialised = true;
+        }
+        else
+        {
+            bounds.Encapsulate(other);
         }
     }
 
